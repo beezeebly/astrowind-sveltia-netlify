@@ -5,6 +5,40 @@
 
 A production-ready template combining the powerful **AstroWind theme** with **Sveltia CMS** for seamless content management and optimized for **Netlify** deployment.
 
+## 🎯 Using This Template
+
+### Method 1: Via GitHub.com (Recommended)
+
+1. Click the green **"Use this template"** button at the top of this repository
+2. Select **"Create a new repository"**
+3. Choose a repository name for your new project
+4. Click **"Create repository"**
+5. Clone your new repository:
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/YOUR_NEW_REPO.git
+   cd YOUR_NEW_REPO
+   npm install
+   npm run dev
+   ```
+
+### Method 2: Via GitHub CLI
+
+```bash
+# Create a new repository from this template
+gh repo create my-new-project --template beezeebly/astrowind-sveltia-netlify --public --clone
+
+# Navigate into the new project
+cd my-new-project
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+Your site will be running at `http://localhost:4321`
+
 ## ✨ What's Included
 
 This template extends the popular AstroWind theme with:
