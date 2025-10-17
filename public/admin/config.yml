@@ -1,0 +1,142 @@
+# Sveltia CMS Configuration for AstroWind
+# Before deploying, replace YOUR_GITHUB_USERNAME and YOUR_REPO_NAME with your actual values
+
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME # Change this to your GitHub repo
+  branch: main
+  base_url: https://YOUR_SITE_URL.netlify.app # Your Netlify URL for OAuth
+
+# Uncomment for local development
+# local_backend: true
+
+# Publish mode
+publish_mode: editorial_workflow
+
+# Media files configuration
+media_folder: "src/assets/images"
+public_folder: "/src/assets/images"
+
+# Collections configuration
+collections:
+  # Blog Posts Collection
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "src/data/post"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+        required: true
+
+      - label: "Excerpt"
+        name: "excerpt"
+        widget: "text"
+        required: false
+        hint: "Short description that appears in blog listings"
+
+      - label: "Author"
+        name: "author"
+        widget: "string"
+        required: false
+        default: "Anonymous"
+
+      - label: "Publish Date"
+        name: "publishDate"
+        widget: "datetime"
+        required: false
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm:ss"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+
+      - label: "Update Date"
+        name: "updateDate"
+        widget: "datetime"
+        required: false
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm:ss"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+
+      - label: "Draft"
+        name: "draft"
+        widget: "boolean"
+        required: false
+        default: false
+
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        required: false
+        options:
+          - "Tutorials"
+          - "News"
+          - "Case Studies"
+          - "Guides"
+          - "Resources"
+
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        hint: "Add tags to help organize your content"
+
+      - label: "Featured Image"
+        name: "image"
+        widget: "string"
+        required: false
+        hint: "Can be a URL (Unsplash, etc.) or local path"
+
+      - label: "Metadata"
+        name: "metadata"
+        widget: "object"
+        required: false
+        fields:
+          - label: "Canonical URL"
+            name: "canonical"
+            widget: "string"
+            required: false
+
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        required: true
+
+  # Site Configuration (Optional)
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "Site Config"
+        name: "config"
+        file: "src/config.yaml"
+        fields:
+          - label: "Site"
+            name: "site"
+            widget: "object"
+            fields:
+              - {label: "Site Name", name: "name", widget: "string"}
+              - {label: "Site URL", name: "site", widget: "string"}
+              - {label: "Base Path", name: "base", widget: "string", default: "/"}
+              - {label: "Trailing Slash", name: "trailingSlash", widget: "boolean", default: false}
+
+          - label: "Metadata"
+            name: "metadata"
+            widget: "object"
+            fields:
+              - {label: "Title", name: "title", widget: "object"}
+              - {label: "Description", name: "description", widget: "string"}
+              - {label: "Robots", name: "robots", widget: "object"}
+
+          - label: "Blog Settings"
+            name: "apps"
+            widget: "object"
+            fields:
+              - label: "Blog"
+                name: "blog"
+                widget: "object"
+                fields:
+                  - {label: "Enable Blog", name: "isEnabled", widget: "boolean", default: true}
+                  - {label: "Posts Per Page", name: "postsPerPage", widget: "number", default: 6}
